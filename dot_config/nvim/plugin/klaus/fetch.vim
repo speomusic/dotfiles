@@ -1,6 +1,10 @@
 function! FetchKlausCommits() abort
-    let hooksDir = system("git config get core.hooksPath")
-    let output = system(hooksDir .. "/klaus-fetch")
+    let hooksDir = trim(system("git config get core.hooksPath"))
+    if v:shell_error != 0 || empty(hooksDir)
+        echo hooksDir
+        return
+    endif
+    let output = system(shellescape(hooksDir .. "/klaus-fetch"))
     if v:shell_error != 0
         echo output
         return
