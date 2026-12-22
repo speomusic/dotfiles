@@ -1,0 +1,3 @@
+let g:neovide_cursor_animation_length = 0
+let g:neovide_scroll_animation_length = 0.1
+let g:neovide_position_animation_length = 0.1
