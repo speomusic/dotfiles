@@ -19,6 +19,9 @@ nnoremap <Leader>j <C-W>J
 nnoremap <Leader>k <C-W>K
 nnoremap <Leader>l <C-W>L
 
+" tab
+nnoremap <Leader>c :tabnew <CR>
+
 " opening
 nnoremap gf :wincmd F <CR>
 nnoremap <Leader><Backspace> :b # <CR>
