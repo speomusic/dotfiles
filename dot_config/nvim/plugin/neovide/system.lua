@@ -10,6 +10,7 @@ if vim.fn.has("mac") == 1 then
 
   vim.api.nvim_create_autocmd("UIEnter", {
     callback = function()
+      if not vim.g.neovide then return end
       vim.schedule(function()
         local tab = vim.api.nvim_get_current_tabpage()
         vim.cmd("tabnew | tabclose")
