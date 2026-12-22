@@ -1,6 +1,6 @@
 -- https://neovide.dev/faq.html#how-can-i-use-cmd-ccmd-v-to-copy-and-paste
 -- MacOS specific
-if vim.g.neovide then
+if vim.g.neovide and vim.fn.has("mac") == 1 then
   local function save() vim.cmd.write() end
   local function copy() vim.cmd([[normal! "+y]]) end
   local function paste() vim.api.nvim_paste(vim.fn.getreg("+"), true, -1) end
