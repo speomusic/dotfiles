@@ -19,6 +19,8 @@ nnoremap <Leader>j <C-W>J
 nnoremap <Leader>k <C-W>K
 nnoremap <Leader>l <C-W>L
 
+nnoremap <Leader>x :q <CR>
+
 " tab
 nnoremap <Leader>c :tabnew <CR>
 
