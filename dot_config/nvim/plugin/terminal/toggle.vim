@@ -1,35 +1,23 @@
 function! ToggleTerminal()
-    if exists("b:ToggleTerminal")
-        call HideTerminal()
-        return
-    endif
-    let l:terminals = filter(getbufinfo(), "getbufvar(v:val.bufnr, \"ToggleTerminal\")")
-    if !empty(l:terminals)
-        if l:terminals[0].hidden
-            execute "sb" l:terminals[0].bufnr
-        else
-            execute bufwinnr(l:terminals[0].bufnr).."wincmd w"
-        endif
-        if mode() == "n"
-            normal! i
+    if get(b:, 'ToggleTerminal') | return HideTerminal() | endif
+    let l:term = get(t:, 'ToggleTerminal', -1)
+    if bufexists(l:term)
+        execute bufwinnr(l:term) < 0 ? 'sbuffer '..l:term : bufwinnr(l:term)..'wincmd w'
+        if mode() == 'n' | normal! i
         endif
     else
         horizontal terminal
-        let b:ToggleTerminal = v:true
+        let [b:ToggleTerminal, t:ToggleTerminal] = [v:true, bufnr()]
     endif
     wincmd J
 endfunction
 
 function! HideTerminal()
-    if len(getbufinfo({'buflisted': 1})) == 1
-        hide ene
-        return
-    endif
-    let l:termbufnr = bufnr()
-    if winnr("$") == 1
-        vertical ball
+    if winnr('$') > 1
+        let l:term = bufnr() | wincmd p | execute bufwinnr(l:term)..'hide'
+    elseif buflisted(bufnr('#')) && !getbufvar(bufnr('#'), 'ToggleTerminal')
+        hide buffer #
     else
-        wincmd p
+        hide enew
     endif
-    exe bufwinnr(l:termbufnr).."hide"
 endfunction
