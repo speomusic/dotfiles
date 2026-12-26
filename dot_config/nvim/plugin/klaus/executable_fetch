@@ -1,12 +1,12 @@
-#! /usr/bin/env bash -e
+#! /usr/bin/env bash
 
 head=$(git rev-parse HEAD)
 klaus=$(git rev-parse --verify --quiet refs/heads/klaus-$head)
-if [[ -z $klaus ]] then
-    echo "Nothing to be fetched."
+if [[ -z $klaus ]]; then
+    echo "Nothing to be fetched." >&2
     exit 1
-elif [[ $head == $klaus ]] then
-    echo "Done with no patches."
+elif [[ $head == $klaus ]]; then
+    echo "Done with no patches." >&2
     exit 1
 fi
 top=$(git rev-parse --show-toplevel)
