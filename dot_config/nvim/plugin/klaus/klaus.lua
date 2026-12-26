@@ -25,7 +25,8 @@ local function klausFetch(cmd)
     local fetch = vim.system(fetchArgs, { text = true }):wait()
     if fetch.code ~= 0 then error(vim.trim(fetch.stderr), 0) end
     local files = vim.split(fetch.stdout, "\n", {trimempty=true})
-    vim.fn.setqflist(vim.iter(files):map(function(f) return {filename = f} end))
+    local iter = vim.iter(files):map(function(f) return {filename = f} end)
+    vim.fn.setqflist(iter:totable())
     vim.cmd.cc(1)
 end
 
