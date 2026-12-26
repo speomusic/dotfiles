@@ -27,7 +27,10 @@ local function klausFetch(cmd)
     local files = vim.split(fetch.stdout, "\n", {trimempty=true})
     local iter = vim.iter(files):map(function(f) return {filename = f} end)
     vim.fn.setqflist(iter:totable())
-    vim.cmd.cc(1)
+    vim.cmd([[
+        mark Q
+        cc 1
+    ]])
 end
 
 local function klausApply(cmd)
@@ -38,7 +41,7 @@ local function klausApply(cmd)
         try
             cnext
         catch
-            silent cdo bd
+            normal 'Q
         endtry
     ]])
 end
