@@ -1,4 +1,4 @@
-#! /usr/bin/env zsh -e
+#! /usr/bin/env bash -e
 
 head=$(git rev-parse HEAD)
 klaus=$(git rev-parse --verify --quiet refs/heads/klaus-$head)
