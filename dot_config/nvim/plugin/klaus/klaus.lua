@@ -24,7 +24,7 @@ local function klausFetch(cmd)
     local fetchArgs = {vim.fn.stdpath("config") .. "/plugin/klaus/fetch"}
     local fetch = vim.system(fetchArgs, { text = true }):wait()
     if fetch.code ~= 0 then
-        vim.cmd.echo(vim.trim(fetch.stderr))
+        print(vim.trim(fetch.stderr))
         return
     end
     local files = vim.split(fetch.stdout, "\n", {trimempty=true})
