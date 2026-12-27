@@ -23,7 +23,10 @@ end
 local function klausFetch(cmd)
     local fetchArgs = {vim.fn.stdpath("config") .. "/plugin/klaus/fetch"}
     local fetch = vim.system(fetchArgs, { text = true }):wait()
-    if fetch.code ~= 0 then error(vim.trim(fetch.stderr), 0) end
+    if fetch.code ~= 0 then
+        vim.cmd.echo(vim.trim(fetch.stderr))
+        return
+    end
     local files = vim.split(fetch.stdout, "\n", {trimempty=true})
     local iter = vim.iter(files):map(function(f) return {filename = f} end)
     vim.fn.setqflist(iter:totable())
