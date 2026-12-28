@@ -1,4 +1,4 @@
-local function klaus(cmd)
+local function getKlausTab()
     local toplevelArgs = {"git", "rev-parse", "--show-toplevel"}
     local toplevel = vim.system(toplevelArgs, { text = true }):wait()
     if toplevel.code ~= 0 then error(vim.trim(toplevel.stderr), 0) end
@@ -13,6 +13,11 @@ local function klaus(cmd)
     end
     local tab = vim.iter(vim.api.nvim_list_tabpages()):find(isUsable)
     if not tab then error("No tabpage set up.", 0) end
+    return tab
+end
+
+local function klaus(cmd)
+    local tab = getKlausTab()
     local win = vim.api.nvim_tabpage_get_win(tab)
     local buf = vim.api.nvim_win_get_buf(win)
     local channel = vim.bo[buf].channel
@@ -24,7 +29,9 @@ local function klaus(cmd)
 end
 
 local function klausFetch(cmd)
-    local fetchArgs = {vim.fn.stdpath("config") .. "/plugin/klaus/fetch"}
+    local tab = getKlausTab()
+    local tcwd = vim.fn.getcwd(-1, vim.api.nvim_tabpage_get_number(tab))
+    local fetchArgs = {vim.fn.stdpath("config") .. "/plugin/klaus/fetch", tcwd}
     local fetch = vim.system(fetchArgs, { text = true }):wait()
     if fetch.code ~= 0 then
         print(vim.trim(fetch.stderr))

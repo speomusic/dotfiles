@@ -1,15 +1,14 @@
 #! /usr/bin/env bash
 
+klausDir="$1"
+
 head=$(git rev-parse HEAD)
-klaus=$(git rev-parse --verify --quiet refs/heads/klaus-$head)
-if [[ -z $klaus ]]; then
+klaus=$(git -C "$klausDir" rev-parse --verify --quiet refs/heads/klaus-$head)
+if [[ -z $klaus || $head == $klaus ]]; then
     echo "Nothing to be fetched." >&2
-    exit 1
-elif [[ $head == $klaus ]]; then
-    echo "Done with no patches." >&2
     exit 1
 fi
 top=$(git rev-parse --show-toplevel)
 rm -rf "$top/patch/$head"
 mkdir -p "$top/patch/$head"
-git format-patch -o "$top/patch/$head" $head..$klaus
+git -C "$klausDir" format-patch -o "$top/patch/$head" $head..$klaus
