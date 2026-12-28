@@ -1,5 +1,8 @@
 local function klaus(cmd)
-    local targetRemote = vim.fn.resolve(vim.fn.getcwd(-1))
+    local toplevelArgs = {"git", "rev-parse", "--show-toplevel"}
+    local toplevel = vim.system(toplevelArgs, { text = true }):wait()
+    if toplevel.code ~= 0 then error(vim.trim(toplevel.stderr), 0) end
+    local targetRemote = vim.fn.resolve(vim.trim(toplevel.stdout))
     local function isUsable(tab)
         local remoteArgs = {"git", "remote", "get-url", "origin"}
         local tcwd = vim.fn.getcwd(-1, vim.api.nvim_tabpage_get_number(tab))
