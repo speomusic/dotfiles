@@ -40,10 +40,11 @@ local function klausFetch(cmd)
     local files = vim.split(fetch.stdout, "\n", {trimempty=true})
     local iter = vim.iter(files):map(function(f) return {filename = f} end)
     vim.fn.setqflist(iter:totable())
-    vim.cmd([[
-        mark Q
-        cc 1
-    ]])
+    local bufName = vim.api.nvim_buf_get_name(0)
+    if bufName:match("/patch/%x+/%d+%-.*%.patch$") == nil then
+        vim.cmd("normal! mQ")
+    end
+    vim.cmd("cc 1")
 end
 
 local function klausApply(cmd)
@@ -54,7 +55,7 @@ local function klausApply(cmd)
         try
             cnext
         catch
-            normal 'Q
+            normal! `Q
         endtry
     ]])
 end
