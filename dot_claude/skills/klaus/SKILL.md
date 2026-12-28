@@ -20,4 +20,5 @@ Inspect the repository and its Git history, particularly the latest commit, to i
 - Commit your changes. Prefer multiple small commits.
 - Do not prompt the user, assume nobody is going to answer.
 - Only stop when your changes are committed.
+- Mention in your last commit's message that your changes are concluded.
 - If no changes are needed, add an empty commit with a message explaining why.
