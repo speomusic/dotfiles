@@ -1,10 +1,3 @@
-vim.pack.add({ "https://github.com/ellisonleao/gruvbox.nvim" })
-
-require("gruvbox").setup({
-    italic = {
-        strings = false,
-        comments = false,
-        folds = false
-    }
-})
-vim.cmd.colorscheme("gruvbox")
+vim.pack.add({ "https://github.com/sainnhe/gruvbox-material" })
+vim.g.gruvbox_material_enable_italic = true
+vim.cmd.colorscheme("gruvbox-material")
